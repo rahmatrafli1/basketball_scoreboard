@@ -10,7 +10,7 @@ let homeTeamFouls = 0;
 let guestTeamFouls = 0;
 
 let period = 1;
-let timerSeconds = 30 * 60; // 30 menit dalam detik
+let timerSeconds = 10 * 60; // 10 menit dalam detik
 let timerInterval;
 
 function updateScore(team, points) {
@@ -32,7 +32,7 @@ function newGame() {
   homeTeamFouls = 0;
   guestTeamFouls = 0;
   period = 1;
-  timerSeconds = 30 * 60;
+  timerSeconds = 10 * 60;
   clearInterval(timerInterval);
 
   document.getElementById("home-score").textContent = homeScore;
@@ -44,7 +44,7 @@ function newGame() {
   document.getElementById("home-team-fouls").textContent = homeTeamFouls;
   document.getElementById("guest-team-fouls").textContent = guestTeamFouls;
   document.getElementById("period").textContent = period;
-  document.getElementById("timer").textContent = "30:00";
+  document.getElementById("timer").textContent = "10:00";
   document.getElementById("leader").textContent = "";
 
   // sembunyikan tombol fouls dan skor sebelum game dimulai
@@ -70,7 +70,7 @@ function startGame() {
   }
 
   clearInterval(timerInterval);
-  timerSeconds = 30 * 60; // reset ke 30 menit
+  timerSeconds = 10 * 60; // reset ke 10 menit
 
   // tampilkan tombol fouls dan skor setelah game dimulai
   document.getElementById("foul-buttons").style.display = "block";
