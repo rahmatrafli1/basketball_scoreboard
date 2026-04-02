@@ -13,6 +13,9 @@ let period = 1;
 let timerSeconds = 30 * 60; // 30 menit dalam detik
 let timerInterval;
 
+document.getElementById("newBtn").addEventListener("click", newGame);
+document.getElementById("startBtn").addEventListener("click", startGame);
+
 function updateScore(team, points) {
   if (team === "home") {
     homeScore += points;
