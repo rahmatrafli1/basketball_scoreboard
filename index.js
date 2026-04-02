@@ -15,6 +15,9 @@ let timerInterval;
 document.getElementById("newBtn").addEventListener("click", newGame);
 document.getElementById("startBtn").addEventListener("click", startGame);
 
+// Sembunyikan New Game di awal
+document.getElementById("newBtn").style.display = "none";
+
 // tombol skor HOME
 document.querySelectorAll(".home-score-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -77,6 +80,10 @@ function newGame() {
   document.getElementById("timer").textContent = "10:00";
   document.getElementById("leader").textContent = "";
 
+  // Sembunyikan New Game, tampilkan Start Game
+  document.getElementById("newBtn").style.display = "none";
+  document.getElementById("startBtn").style.display = "inline-block";
+
   document.getElementById("foul-buttons").style.display = "none";
   document.getElementById("home-buttons").style.display = "none";
   document.getElementById("guest-buttons").style.display = "none";
@@ -95,11 +102,18 @@ function highlightLeader() {
 function startGame() {
   if (period >= 4) {
     document.getElementById("leader").textContent = "Game Over";
+    // Tampilkan New Game, sembunyikan Start Game
+    document.getElementById("newBtn").style.display = "inline-block";
+    document.getElementById("startBtn").style.display = "none";
     return;
   }
 
   clearInterval(timerInterval);
   timerSeconds = 10 * 60;
+
+  // Tampilkan New Game, sembunyikan Start Game
+  document.getElementById("newBtn").style.display = "inline-block";
+  document.getElementById("startBtn").style.display = "none";
 
   document.getElementById("foul-buttons").style.display = "block";
   document.getElementById("home-buttons").style.display = "block";
@@ -118,6 +132,9 @@ function startGame() {
         startGame();
       } else {
         document.getElementById("leader").textContent = "Game Over";
+        // Tampilkan New Game, sembunyikan Start Game
+        document.getElementById("newBtn").style.display = "inline-block";
+        document.getElementById("startBtn").style.display = "none";
       }
     }
   }, 1000);
