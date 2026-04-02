@@ -47,7 +47,11 @@ function newGame() {
   document.getElementById("timer").textContent = "10:00";
   document.getElementById("leader").textContent = "";
 
-  // sembunyikan tombol fouls dan skor sebelum game dimulai
+  // Sembunyikan tombol New Game, tampilkan Start Game
+  document.getElementById("new-game-btn").style.display = "none";
+  document.getElementById("start-game-btn").style.display = "inline-block";
+
+  // sembunyikan tombol fouls dan skor
   document.getElementById("foul-buttons").style.display = "none";
   document.getElementById("home-buttons").style.display = "none";
   document.getElementById("guest-buttons").style.display = "none";
@@ -66,13 +70,20 @@ function highlightLeader() {
 function startGame() {
   if (period >= 4) {
     document.getElementById("leader").textContent = "Game Over";
+    // Tampilkan New Game, sembunyikan Start Game
+    document.getElementById("new-game-btn").style.display = "inline-block";
+    document.getElementById("start-game-btn").style.display = "none";
     return;
   }
 
   clearInterval(timerInterval);
-  timerSeconds = 10 * 60; // reset ke 10 menit
+  timerSeconds = 10 * 60;
 
-  // tampilkan tombol fouls dan skor setelah game dimulai
+  // Sembunyikan Start Game, tampilkan New Game
+  document.getElementById("start-game-btn").style.display = "none";
+  document.getElementById("new-game-btn").style.display = "inline-block";
+
+  // tampilkan tombol fouls dan skor
   document.getElementById("foul-buttons").style.display = "block";
   document.getElementById("home-buttons").style.display = "block";
   document.getElementById("guest-buttons").style.display = "block";
@@ -90,6 +101,9 @@ function startGame() {
         startGame();
       } else {
         document.getElementById("leader").textContent = "Game Over";
+        // Tampilkan New Game, sembunyikan Start Game
+        document.getElementById("new-game-btn").style.display = "inline-block";
+        document.getElementById("start-game-btn").style.display = "none";
       }
     }
   }, 1000);

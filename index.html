@@ -31,8 +31,10 @@
 
     <!-- Stretch goals -->
     <div class="extras">
-      <button onclick="newGame()">New Game</button>
-      <button onclick="startGame()">Start Game</button>
+      <button id="new-game-btn" onclick="newGame()" style="display: none">
+        New Game
+      </button>
+      <button id="start-game-btn" onclick="startGame()">Start Game</button>
       <div id="leader"></div>
       <div class="counters">
         <p>Period: <span id="period">1</span></p>
