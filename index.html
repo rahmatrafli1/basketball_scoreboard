@@ -1,0 +1,60 @@
+<html>
+  <head>
+    <link
+      href="https://fonts.cdnfonts.com/css/cursed-timer-ulil"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="scoreboard">
+        <h3>HOME</h3>
+        <div id="home-score" class="score">0</div>
+        <div id="home-buttons" class="buttons" style="display: none">
+          <button onclick="updateScore('home', 1)">+1</button>
+          <button onclick="updateScore('home', 2)">+2</button>
+          <button onclick="updateScore('home', 3)">+3</button>
+        </div>
+      </div>
+
+      <div class="scoreboard">
+        <h3>GUEST</h3>
+        <div id="guest-score" class="score">0</div>
+        <div id="guest-buttons" class="buttons" style="display: none">
+          <button onclick="updateScore('guest', 1)">+1</button>
+          <button onclick="updateScore('guest', 2)">+2</button>
+          <button onclick="updateScore('guest', 3)">+3</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stretch goals -->
+    <div class="extras">
+      <button onclick="newGame()">New Game</button>
+      <button onclick="startGame()">Start Game</button>
+      <div id="leader"></div>
+      <div class="counters">
+        <p>Period: <span id="period">1</span></p>
+        <p>Home Personal Fouls: <span id="home-personal-fouls">0</span></p>
+        <p>Guest Personal Fouls: <span id="guest-personal-fouls">0</span></p>
+        <p>Home Team Fouls: <span id="home-team-fouls">0</span></p>
+        <p>Guest Team Fouls: <span id="guest-team-fouls">0</span></p>
+        <p>Timer: <span id="timer">30:00</span></p>
+      </div>
+
+      <div id="foul-buttons" class="foul-buttons" style="display: none">
+        <button onclick="addFoul('home', 'personal')">
+          +1 Home Personal Foul
+        </button>
+        <button onclick="addFoul('guest', 'personal')">
+          +1 Guest Personal Foul
+        </button>
+        <button onclick="addFoul('home', 'team')">+1 Home Team Foul</button>
+        <button onclick="addFoul('guest', 'team')">+1 Guest Team Foul</button>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
