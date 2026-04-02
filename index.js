@@ -1,47 +1,17 @@
 let homeScore = 0;
 let guestScore = 0;
 
+// personal fouls (akumulasi sepanjang game)
 let homePersonalFouls = 0;
 let guestPersonalFouls = 0;
 
+// team fouls (reset tiap period)
 let homeTeamFouls = 0;
 let guestTeamFouls = 0;
 
 let period = 1;
-let timerSeconds = 30 * 60;
+let timerSeconds = 30 * 60; // 30 menit dalam detik
 let timerInterval;
-
-// tombol utama
-document.getElementById("newBtn").addEventListener("click", newGame);
-document.getElementById("startBtn").addEventListener("click", startGame);
-
-// tombol skor HOME
-document.querySelectorAll(".home-score-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    updateScore("home", parseInt(btn.dataset.points));
-  });
-});
-
-// tombol skor GUEST
-document.querySelectorAll(".guest-score-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    updateScore("guest", parseInt(btn.dataset.points));
-  });
-});
-
-// tombol fouls
-document
-  .getElementById("home-personal-foul")
-  .addEventListener("click", () => addFoul("home", "personal"));
-document
-  .getElementById("guest-personal-foul")
-  .addEventListener("click", () => addFoul("guest", "personal"));
-document
-  .getElementById("home-team-foul")
-  .addEventListener("click", () => addFoul("home", "team"));
-document
-  .getElementById("guest-team-foul")
-  .addEventListener("click", () => addFoul("guest", "team"));
 
 function updateScore(team, points) {
   if (team === "home") {
@@ -77,6 +47,7 @@ function newGame() {
   document.getElementById("timer").textContent = "30:00";
   document.getElementById("leader").textContent = "";
 
+  // sembunyikan tombol fouls dan skor sebelum game dimulai
   document.getElementById("foul-buttons").style.display = "none";
   document.getElementById("home-buttons").style.display = "none";
   document.getElementById("guest-buttons").style.display = "none";
@@ -99,8 +70,9 @@ function startGame() {
   }
 
   clearInterval(timerInterval);
-  timerSeconds = 30 * 60;
+  timerSeconds = 30 * 60; // reset ke 30 menit
 
+  // tampilkan tombol fouls dan skor setelah game dimulai
   document.getElementById("foul-buttons").style.display = "block";
   document.getElementById("home-buttons").style.display = "block";
   document.getElementById("guest-buttons").style.display = "block";
@@ -128,6 +100,7 @@ function nextPeriod() {
     period++;
     document.getElementById("period").textContent = period;
 
+    // reset team fouls setiap period baru
     homeTeamFouls = 0;
     guestTeamFouls = 0;
     document.getElementById("home-team-fouls").textContent = homeTeamFouls;
@@ -141,22 +114,30 @@ function addFoul(team, type) {
       homePersonalFouls++;
       document.getElementById("home-personal-fouls").textContent =
         homePersonalFouls;
-      if (homePersonalFouls >= 5) alert("Pemain HOME terkena foul out!");
-    } else {
+      if (homePersonalFouls >= 5) {
+        alert("Pemain HOME terkena foul out!");
+      }
+    } else if (type === "team") {
       homeTeamFouls++;
       document.getElementById("home-team-fouls").textContent = homeTeamFouls;
-      if (homeTeamFouls >= 5) alert("HOME dalam penalty situation!");
+      if (homeTeamFouls >= 5) {
+        alert("HOME dalam penalty situation!");
+      }
     }
   } else {
     if (type === "personal") {
       guestPersonalFouls++;
       document.getElementById("guest-personal-fouls").textContent =
         guestPersonalFouls;
-      if (guestPersonalFouls >= 5) alert("Pemain GUEST terkena foul out!");
-    } else {
+      if (guestPersonalFouls >= 5) {
+        alert("Pemain GUEST terkena foul out!");
+      }
+    } else if (type === "team") {
       guestTeamFouls++;
       document.getElementById("guest-team-fouls").textContent = guestTeamFouls;
-      if (guestTeamFouls >= 5) alert("GUEST dalam penalty situation!");
+      if (guestTeamFouls >= 5) {
+        alert("GUEST dalam penalty situation!");
+      }
     }
   }
 }

@@ -12,9 +12,9 @@
         <h3>HOME</h3>
         <div id="home-score" class="score">0</div>
         <div id="home-buttons" class="buttons" style="display: none">
-          <button class="home-score-btn" data-points="1">+1</button>
-          <button class="home-score-btn" data-points="2">+2</button>
-          <button class="home-score-btn" data-points="3">+3</button>
+          <button onclick="updateScore('home', 1)">+1</button>
+          <button onclick="updateScore('home', 2)">+2</button>
+          <button onclick="updateScore('home', 3)">+3</button>
         </div>
       </div>
 
@@ -22,17 +22,17 @@
         <h3>GUEST</h3>
         <div id="guest-score" class="score">0</div>
         <div id="guest-buttons" class="buttons" style="display: none">
-          <button class="guest-score-btn" data-points="1">+1</button>
-          <button class="guest-score-btn" data-points="2">+2</button>
-          <button class="guest-score-btn" data-points="3">+3</button>
+          <button onclick="updateScore('guest', 1)">+1</button>
+          <button onclick="updateScore('guest', 2)">+2</button>
+          <button onclick="updateScore('guest', 3)">+3</button>
         </div>
       </div>
     </div>
 
     <!-- Stretch goals -->
     <div class="extras">
-      <button id="newBtn">New Game</button>
-      <button id="startBtn">Start Game</button>
+      <button onclick="newGame()">New Game</button>
+      <button onclick="startGame()">Start Game</button>
       <div id="leader"></div>
       <div class="counters">
         <p>Period: <span id="period">1</span></p>
@@ -44,13 +44,17 @@
       </div>
 
       <div id="foul-buttons" class="foul-buttons" style="display: none">
-        <button id="home-personal-foul">+1 Home Personal Foul</button>
-        <button id="guest-personal-foul">+1 Guest Personal Foul</button>
-        <button id="home-team-foul">+1 Home Team Foul</button>
-        <button id="guest-team-foul">+1 Guest Team Foul</button>
+        <button onclick="addFoul('home', 'personal')">
+          +1 Home Personal Foul
+        </button>
+        <button onclick="addFoul('guest', 'personal')">
+          +1 Guest Personal Foul
+        </button>
+        <button onclick="addFoul('home', 'team')">+1 Home Team Foul</button>
+        <button onclick="addFoul('guest', 'team')">+1 Guest Team Foul</button>
       </div>
     </div>
 
-    <script type="module" src="index.js"></script>
+    <script src="index.js"></script>
   </body>
 </html>
