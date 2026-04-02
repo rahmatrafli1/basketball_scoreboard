@@ -8,7 +8,7 @@ let homeTeamFouls = 0;
 let guestTeamFouls = 0;
 
 let period = 1;
-let timerSeconds = 30 * 60;
+let timerSeconds = 10 * 60;
 let timerInterval;
 
 // tombol utama
@@ -62,7 +62,7 @@ function newGame() {
   homeTeamFouls = 0;
   guestTeamFouls = 0;
   period = 1;
-  timerSeconds = 30 * 60;
+  timerSeconds = 10 * 60;
   clearInterval(timerInterval);
 
   document.getElementById("home-score").textContent = homeScore;
@@ -74,7 +74,7 @@ function newGame() {
   document.getElementById("home-team-fouls").textContent = homeTeamFouls;
   document.getElementById("guest-team-fouls").textContent = guestTeamFouls;
   document.getElementById("period").textContent = period;
-  document.getElementById("timer").textContent = "30:00";
+  document.getElementById("timer").textContent = "10:00";
   document.getElementById("leader").textContent = "";
 
   document.getElementById("foul-buttons").style.display = "none";
@@ -99,7 +99,7 @@ function startGame() {
   }
 
   clearInterval(timerInterval);
-  timerSeconds = 30 * 60;
+  timerSeconds = 10 * 60;
 
   document.getElementById("foul-buttons").style.display = "block";
   document.getElementById("home-buttons").style.display = "block";
